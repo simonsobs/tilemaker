@@ -15,12 +15,12 @@ maps_router = APIRouter(prefix="/maps", tags=["Maps and Tiles"])
     summary="Get the list of band summaries associated with a Map.",
     description="Retrieve a list of BandSummary objects that belong to a particular Map.",
 )
-def get_layer_summaries_of_band(map_id: str, request: Request):
+def get_band_summaries_of_map(map_id: str, request: Request):
     for map_group in request.app.config.map_groups:
         for map in map_group.maps:
             if map.map_id == map_id and map_group.auth(request.auth.scopes):
+                band_summaries = []
                 for band in map.bands:
-                    band_summaries = []
                     band_summary = BandBase(
                         band_id=band.band_id,
                         name=band.name,
